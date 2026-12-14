@@ -40,18 +40,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "output",
         nargs="?",
-        help="output file path (default: output.txt)",
+        help="output file path (default: /output/entry.txt)",
     )
     parser.add_argument(
         "-o",
         "--output",
         dest="output_option",
-        help="output file path (overrides the positional argument)",
+        help="output file path (default: /output/entry.txt; overrides the positional argument)",
     )
     args = parser.parse_args(argv)
     if args.output and args.output_option and args.output != args.output_option:
         parser.error("positional output and --output must match if both are given")
-    args.output_path = Path(args.output_option or args.output or "output.txt")
+    args.output_path = Path(args.output_option or args.output or "/output/entry.txt")
     return args
 
 
@@ -63,6 +63,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(ENTRY)
+    print(f"({len(ENTRY)} characters)")
     return 0
 
 
