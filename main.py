@@ -12,7 +12,7 @@ DEFAULT_OUTPUT_PATH = "/output/entry.txt"
 MAX_ENTRY_LENGTH = 500
 
 
-def validate_entry(text):
+def validate_entry(text: str) -> str:
     if not text or not text.strip():
         raise ValueError("entry must not be empty")
     if text != text.strip():
@@ -24,7 +24,7 @@ def validate_entry(text):
     return text
 
 
-def write_entry(path, text):
+def write_entry(path: str, text: str) -> None:
     parent = os.path.dirname(os.path.abspath(path))
     os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
